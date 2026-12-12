@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>poidh Wrapped 2026 — your year in proofs</title>
+<meta name="description" content="Type any wallet or ENS name and get your poidh 2026 year in review: bounties posted, claims won, ETH in and out. Built for poidh bounty #1592.">
+<meta property="og:title" content="poidh Wrapped 2026">
+<meta property="og:description" content="Spotify has Wrapped. poidh should too. Your 2026 year in proofs, from real onchain data.">
+<meta property="og:image" content="https://georgeonweb3.github.io/poidh-wrapped-2026/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://georgeonweb3.github.io/poidh-wrapped-2026/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--pink:#ff4d8d;--violet:#7c3aed;--cyan:#22d3ee;--lime:#a3e635;--amber:#fbbf24;--ink:#0b0614}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--ink);color:#fff;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 20% 10%,rgba(255,77,141,.35),transparent 60%),radial-gradient(55% 45% at 85% 20%,rgba(124,58,237,.4),transparent 60%),radial-gradient(50% 40% at 50% 95%,rgba(34,211,238,.25),transparent 60%),#0b0614}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+main{max-width:520px;margin:0 auto;padding:28px 20px 60px;min-height:100dvh;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em;font-size:20px}
+.logo .gift{font-size:26px}
+.logo span{background:linear-gradient(90deg,var(--pink),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{margin-top:9dvh;text-align:left}
+.hero h1{font-size:clamp(44px,13vw,68px);line-height:.98;letter-spacing:-.03em;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--pink),var(--violet) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:16px;font-size:17px;line-height:1.5;color:#cfc7e8;max-width:42ch}
+form{margin-top:28px;display:flex;gap:10px}
+input{flex:1;min-width:0;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-size:16px;outline:none}
+input:focus{border-color:var(--pink)}
+input::placeholder{color:#9b92bd}
+button{cursor:pointer;border:0;font:inherit}
+.cta{padding:16px 22px;border-radius:16px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(92deg,var(--pink),var(--violet));box-shadow:0 10px 30px rgba(255,77,141,.35);transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta:disabled{opacity:.55}
+.examples{margin-top:16px;font-size:13.5px;color:#9b92bd}
+.examples button{background:rgba(255,255,255,.08);color:#e9e4ff;padding:7px 12px;border-radius:999px;margin:4px 2px;font-size:13px;font-weight:600}
+.examples button:active{background:rgba(255,255,255,.18)}
+.err{margin-top:14px;color:#fda4af;font-size:14.5px;min-height:20px}
+.foot{margin-top:auto;padding-top:36px;font-size:13px;color:#8d84b3;line-height:1.6}
+.foot a{color:#c4b5fd}
+/* story */
+#story{display:none;position:fixed;inset:0;z-index:10;background:var(--ink)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:64px 28px 96px;overflow:hidden}
+.slide.on{display:flex;animation:in .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes in{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.slide .blob{position:absolute;width:130vw;height:130vw;border-radius:50%;filter:blur(70px);opacity:.5;top:-45vw;right:-55vw;pointer-events:none}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#d8d0f5;position:relative}
+.big{font-size:clamp(64px,20vw,110px);font-weight:900;letter-spacing:-.04em;line-height:.95;margin:10px 0;position:relative}
+.big small{font-size:.38em;font-weight:800;letter-spacing:-.01em}
+.sub{font-size:19px;line-height:1.45;color:#e6e0ff;max-width:34ch;position:relative}
+.sub b{color:#fff}
+.pfp{width:84px;height:84px;border-radius:24px;object-fit:cover;border:3px solid rgba(255,255,255,.35);margin-bottom:18px;position:relative;background:rgba(255,255,255,.1)}
+.bars{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:5px;z-index:5}
+.bars i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff;border-radius:99px}
+.bars i.done b{width:100%}
+.bars i.now b{animation:fill 6s linear forwards}
+@keyframes fill{from{width:0}to{width:100%}}
+.nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 20px calc(18px + env(safe-area-inset-bottom));z-index:5}
+.nav button{background:rgba(255,255,255,.12);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;font-size:15px;backdrop-filter:blur(8px)}
+.nav .next{background:#fff;color:var(--ink)}
+.closeX{position:absolute;top:30px;right:16px;z-index:6;background:rgba(255,255,255,.12);color:#fff;width:38px;height:38px;border-radius:50%;font-size:17px;font-weight:800}
+.months{display:flex;align-items:flex-end;gap:6px;height:170px;margin:26px 0 8px;position:relative}
+.months div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.months i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--cyan),var(--violet));min-height:4px;animation:grow .8s cubic-bezier(.2,.9,.25,1) both}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1)}}
+.months span{font-size:10.5px;color:#bdb2e8;font-weight:700}
+.moment{margin-top:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px;position:relative}
+.moment img{width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin-bottom:12px;background:rgba(0,0,0,.3)}
+.moment h3{font-size:18px;line-height:1.3}
+.moment p{color:#cfc7e8;font-size:14px;margin-top:5px;line-height:1.45}
+.moment a{color:var(--cyan);font-weight:700;text-decoration:none;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;position:relative}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:#c9bff2;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.persona{font-size:clamp(38px,11vw,56px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin:10px 0;position:relative}
+.shareRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative}
+.shareRow button,.shareRow a{padding:13px 18px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;color:#fff;background:rgba(255,255,255,.13)}
+.shareRow .hot{background:linear-gradient(92deg,var(--pink),var(--violet))}
+#cardPreview{width:100%;border-radius:18px;margin-top:18px;border:1px solid rgba(255,255,255,.2);position:relative}
+.list{margin-top:18px;display:flex;flex-direction:column;gap:9px;position:relative;max-height:46dvh;overflow:auto;padding-right:2px}
+.list a{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:13px 15px;border-radius:15px;color:#fff;text-decoration:none;font-size:14.5px}
+.list a small{color:#bdb2e8;white-space:nowrap;font-weight:700}
+.list a em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chainTag{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.14)}
+@media(min-width:700px){.slide{padding-left:calc(50vw - 260px);padding-right:calc(50vw - 260px)}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div>
+<main id="home">
+  <div class="logo"><span class="gift">🎁</span> poidh <span>Wrapped ’26</span></div>
+  <section class="hero">
+    <h1>Your year<br>in <em>proofs.</em></h1>
+    <p>Spotify has Wrapped. poidh should too. Drop any wallet or ENS name and get the bounties, claims, wins and ETH that made its 2026 — straight from real poidh data, no sign-up, no wallet connection.</p>
+    <form id="f">
+      <input id="q" placeholder="0x… or name.eth" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button class="cta" id="go" type="submit">Wrap it</button>
+    </form>
+    <div class="err" id="err"></div>
+    <div class="examples">Try a wrap:
+      <button data-a="0x4123282cf01ff00d31ce2834863dd266a2fe6806">geesmike (bounty creator)</button>
+      <button data-a="0xb3aa20a71326d1d627e3097427514a30894d0fa8">georgeagbe</button>
+      <button data-a="vitalik.eth">vitalik.eth</button>
+    </div>
+  </section>
+  <p class="foot">Read-only. Never asks you to sign anything. Data: public poidh JSON (<code>poidh.xyz/account/[address]/data</code>), 2026 activity only, across Base, Arbitrum and Ethereum mainnet.<br>
+  Built for <a href="https://poidh.xyz/base/bounty/1592" target="_blank" rel="noopener">poidh bounty #1592 — Build poidh Wrapped 2026</a> · <a href="https://github.com/georgeonweb3/poidh-wrapped-2026" target="_blank" rel="noopener">open-source code</a></p>
+</main>
+
+<div id="story" aria-live="polite">
+  <div class="bars" id="bars"></div>
+  <button class="closeX" id="closeX" aria-label="Close">✕</button>
+  <div id="slides"></div>
+  <div class="nav"><button id="prev">← Back</button><button class="next" id="next">Next →</button></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const Y0=Date.UTC(2026,0,1)/1000, Y1=Date.UTC(2027,0,1)/1000;
+const in2026=t=>{t=+t;return t>=Y0&&t<Y1};
+const fmtEth=v=>{v=+v;if(!v)return"0";return v<0.0001?v.toFixed(6).replace(/0+$/,"").replace(/\.$/,""):v.toFixed(4).replace(/0+$/,"").replace(/\.$/,"")};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short=a=>a.slice(0,6)+"…"+a.slice(-4);
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let W=null, idx=0, timer=null;
+
+async function resolveENS(name){
+  for(const u of[`https://api.ensideas.com/ens/resolve/${encodeURIComponent(name)}`,`https://ensdata.net/${encodeURIComponent(name)}`]){
+    try{const r=await fetch(u);if(r.ok){const j=await r.json();const a=j.address||j.ens_address;if(a&&/^0x[0-9a-fA-F]{40}$/.test(a))return a}}catch(e){}
+  }
+  throw new Error("Couldn't resolve that ENS name. Try the 0x address instead.");
+}
+async function load(input){
+  let addr=input.trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(addr)){
+    if(!addr.includes("."))throw new Error("That doesn't look like a wallet address or ENS name.");
+    addr=await resolveENS(addr);
+  }
+  const r=await fetch(`https://poidh.xyz/account/${addr}/data`);
+  if(!r.ok)throw new Error("poidh has no data for that wallet yet.");
+  const d=await r.json();
+  return build(addr,d);
+}
+async function build(addr,d){
+  const bounties=(d.bounties||[]).filter(b=>in2026(b.createdAt));
+  const claims=(d.claims||[]).filter(c=>in2026(c.createdAt));
+  const won=claims.filter(c=>c.isAccepted||c.claimStatus==="accepted"||c.claimStatus==="won");
+  const created=bounties.filter(b=>b.relationship?.createdByProfile);
+  const funded=bounties.filter(b=>b.relationship?.fundedByProfile);
+  let contributed=0,degenIn=0;
+  for(const b of funded){const v=+(b.relationship.contributionAmountFormatted||0);if(b.currency==="degen")degenIn+=v;else contributed+=v}
+  // ETH earned in 2026: read each won claim's bounty record (few, parallel, capped)
+  let earned=0;const wonDetail=[];
+  await Promise.all(won.slice(0,16).map(async c=>{
+    try{const r=await fetch(c.bounty.dataUrl||`https://poidh.xyz/${c.chain}/bounty/${c.bounty.bountyId}/data`);
+      const bj=await r.json();const amt=+(bj.amountFormatted??(+bj.amount/1e18));
+      if(c.bounty.currency!=="degen")earned+=amt;
+      wonDetail.push({...c,prize:amt,prizeUsd:bj.priceUsd});
+    }catch(e){wonDetail.push({...c,prize:0})}
+  }));
+  wonDetail.sort((a,b)=>(b.prize||0)-(a.prize||0));
+  const byMonth=Array(12).fill(0);
+  [...bounties,...claims].forEach(x=>{byMonth[new Date(+x.createdAt*1000).getUTCMonth()]++});
+  const busiest=byMonth.indexOf(Math.max(...byMonth));
+  const chains={};[...bounties,...claims].forEach(x=>chains[x.chain]=(chains[x.chain]||0)+1);
+  const topChain=Object.entries(chains).sort((a,b)=>b[1]-a[1])[0]?.[0]||"base";
+  const winRate=claims.length?Math.round(won.length/claims.length*100):0;
+  // longest win streak by claim order
+  let streak=0,best=0;[...claims].sort((a,b)=>a.createdAt-b.createdAt).forEach(c=>{if(c.isAccepted){streak++;best=Math.max(best,streak)}else streak=0});
+  const persona =
+    !bounties.length&&!claims.length ? ["The Ghost","No proofs, no bounties. 2027 is wide open."] :
+    created.length>=3&&won.length>=2 ? ["The Double Threat","You set the tasks AND took the prizes."] :
+    created.length>=2 ? ["The Patron","You put ETH where your curiosity is."] :
+    won.length>=3 ? ["The Proof Machine","Bounties fear your camera roll."] :
+    won.length>=1 ? ["The Closer","You showed up, proved it, got paid."] :
+    claims.length>=3 ? ["The Grinder","Always in the arena. The win is loading."] :
+    funded.length>=1 ? ["The Backer","You funded other people's proofs."] :
+    ["The Newcomer","First steps on poidh. The year is young."];
+  return{addr,profile:d.profile||{},bounties,claims,won:wonDetail,created,funded,contributed,degenIn,earned,byMonth,busiest,topChain,winRate,bestStreak:best,persona,
+    name:d.profile?.farcasterHandle?("@"+d.profile.farcasterHandle):d.profile?.name||short(addr)};
+}
+function countUp(el,to,dec=0){
+  const t0=performance.now(),dur=1100;
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=(to*e).toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+function slides(w){
+  const S=[];const total=w.bounties.length+w.claims.length;
+  S.push(`<div class="blob" style="background:var(--pink)"></div>
+    ${w.profile.pfpUrl?`<img class="pfp" src="${esc(w.profile.pfpUrl)}" alt="">`:""}
+    <div class="kicker">poidh Wrapped 2026</div>
+    <div class="persona">${esc(w.name)},<br>this was your year in proofs.</div>
+    <p class="sub">${total?`<b>${total}</b> moments across Base, Arbitrum & mainnet. Let's unwrap them.`:"A quiet year on poidh — but every legend starts somewhere."}</p>`);
+  if(total){
+    S.push(`<div class="blob" style="background:var(--violet)"></div>
+      <div class="kicker">You showed up</div>
+      <div class="big"><span data-count="${w.claims.length}">0</span></div>
+      <p class="sub">claims submitted in 2026${w.claims.length?` — and <b>${w.won.length}</b> of them won. That's a <b>${w.winRate}%</b> win rate.`:" — 2027 is your claiming era."}</p>
+      ${w.bestStreak>1?`<p class="sub" style="margin-top:14px">🔥 Longest winning streak: <b>${w.bestStreak} in a row</b></p>`:""}`);
+    S.push(`<div class="blob" style="background:var(--amber)"></div>
+      <div class="kicker">You set the stage</div>
+      <div class="big"><span data-count="${w.created.length}">0</span></div>
+      <p class="sub">bounties created, <b>${w.funded.length}</b> funded. You put <b>${fmtEth(w.contributed)} ETH</b>${w.degenIn?` and <b>${w.degenIn.toLocaleString()} DEGEN</b>`:""} on the line for other people's proofs.</p>`);
+    S.push(`<div class="blob" style="background:var(--lime)"></div>
+      <div class="kicker">The payout</div>
+      <div class="big"><small>+</small><span data-count="${w.earned}" data-dec="4">0</span><small> ETH</small></div>
+      <p class="sub">earned from <b>${w.won.length}</b> winning claim${w.won.length===1?"":"s"} in 2026.${w.earned>w.contributed?" You took out more than you put in. Respect.":""}</p>`);
+    const max=Math.max(...w.byMonth,1);
+    S.push(`<div class="blob" style="background:var(--cyan)"></div>
+      <div class="kicker">Your rhythm</div>
+      <div class="persona">${MONTHS[w.busiest]} was your month.</div>
+      <div class="months">${w.byMonth.map((v,i)=>`<div><i style="height:${Math.max(3,v/max*100)}%;animation-delay:${i*60}ms"></i><span>${MONTHS[i][0]}</span></div>`).join("")}</div>
+      <p class="sub">Most of your action landed on <b>${esc(w.topChain)}</b>. Every bar is a real bounty or claim.</p>`);
+    const best=w.won[0];
+    if(best){
+      const img=/\.(png|jpe?g|gif|webp)/i.test(best.proofUri||"")||(best.proofUri||"").includes("ipfs")?best.proofUri:null;
+      S.push(`<div class="blob" style="background:var(--pink)"></div>
+        <div class="kicker">🏆 Your biggest win</div>
+        <div class="moment">${img?`<img src="${esc(img)}" alt="Winning proof" onerror="this.remove()">`:""}
+        <h3>${esc(best.title)}</h3>
+        <p>Won <b>${fmtEth(best.prize)} ETH</b>${best.prizeUsd?` (~$${(+best.prizeUsd).toFixed(2)})`:""} on “${esc(best.bounty.title)}”</p>
+        <p style="margin-top:8px"><a href="${esc(best.bounty.url)}" target="_blank" rel="noopener">See it on poidh ↗</a></p></div>`);
+    }
+    const items=[...w.bounties.map(b=>({t:b.title,u:b.url,tag:b.chain+" · bounty",d:b.createdAt})),
+                 ...w.claims.map(c=>({t:c.title,u:c.bounty.url,tag:c.chain+(c.isAccepted?" · won 🏆":" · claim"),d:c.createdAt}))]
+                 .sort((a,b)=>b.d-a.d).slice(0,14);
+    S.push(`<div class="blob" style="background:var(--violet)"></div>
+      <div class="kicker">The receipts</div>
+      <div class="persona" style="font-size:34px">Every moment, linked.</div>
+      <div class="list">${items.map(i=>`<a href="${esc(i.u)}" target="_blank" rel="noopener"><em>${esc(i.t)}</em><small>${esc(i.tag)}</small></a>`).join("")}</div>`);
+  }
+  S.push(`<div class="blob" style="background:var(--pink)"></div>
+    <div class="kicker">Your 2026 poidh persona</div>
+    <div class="persona">${esc(w.persona[0])}</div>
+    <p class="sub">${esc(w.persona[1])}</p>
+    <div class="grid">
+      <div class="stat"><b>${w.created.length}</b><span>Bounties created</span></div>
+      <div class="stat"><b>${w.funded.length}</b><span>Bounties funded</span></div>
+      <div class="stat"><b>${w.claims.length}</b><span>Claims submitted</span></div>
+      <div class="stat"><b>${w.won.length}</b><span>Claims won</span></div>
+      <div class="stat"><b>${fmtEth(w.contributed)}Ξ</b><span>ETH contributed</span></div>
+      <div class="stat"><b>${fmtEth(w.earned)}Ξ</b><span>ETH earned</span></div>
+    </div>
+    <img id="cardPreview" alt="Your shareable wrap card">
+    <div class="shareRow">
+      <button class="hot" id="dl">⬇ Download card</button>
+      <button id="shareX">Post on X</button>
+      <button id="shareFc">Cast on Farcaster</button>
+      <button id="again">Wrap another wallet</button>
+    </div>
+    <p class="sub" style="margin-top:18px;font-size:14px">Built for <a href="https://poidh.xyz/base/bounty/1592" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">poidh bounty #1592</a> · real data, 2026 only</p>`);
+  return S;
+}
+function drawCard(w){
+  const c=document.createElement("canvas");c.width=1200;c.height=675;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,1200,675);g.addColorStop(0,"#1b0b2e");g.addColorStop(.55,"#3b1054");g.addColorStop(1,"#0b2a3a");
+  x.fillStyle=g;x.fillRect(0,0,1200,675);
+  const blob=(cx,cy,r,col)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,col);rg.addColorStop(1,"transparent");x.fillStyle=rg;x.fillRect(cx-r,cy-r,r*2,r*2)};
+  blob(1080,60,420,"rgba(255,77,141,.55)");blob(60,640,380,"rgba(34,211,238,.4)");
+  x.fillStyle="#fff";x.font="900 44px -apple-system,Segoe UI,Roboto,sans-serif";
+  x.fillText("🎁 poidh Wrapped 2026",64,92);
+  x.font="800 30px -apple-system,Segoe UI,Roboto,sans-serif";x.fillStyle="#d8d0f5";
+  x.fillText(w.name+"  ·  "+short(w.addr),64,142);
+  x.font="900 92px -apple-system,Segoe UI,Roboto,sans-serif";x.fillStyle="#fff";
+  x.fillText(w.persona[0],64,252);
+  const stats=[[w.created.length,"bounties created"],[w.funded.length,"bounties funded"],[w.claims.length,"claims submitted"],[w.won.length,"claims won"],[fmtEth(w.contributed)+" ETH","contributed"],[fmtEth(w.earned)+" ETH","earned"]];
+  stats.forEach((s,i)=>{const cx=64+(i%3)*372,cy=330+Math.floor(i/3)*150;
+    x.fillStyle="rgba(255,255,255,.09)";x.beginPath();x.roundRect(cx,cy,340,118,22);x.fill();
+    x.fillStyle="#fff";x.font="900 52px -apple-system,Segoe UI,Roboto,sans-serif";x.fillText(String(s[0]),cx+26,cy+62);
+    x.fillStyle="#c9bff2";x.font="700 24px -apple-system,Segoe UI,Roboto,sans-serif";x.fillText(s[1].toUpperCase(),cx+26,cy+98);});
+  x.fillStyle="#bdb2e8";x.font="600 25px -apple-system,Segoe UI,Roboto,sans-serif";
+  x.fillText("georgeonweb3.github.io/poidh-wrapped-2026 · real poidh data",64,640);
+  return c;
+}
+function show(i){
+  const els=[...document.querySelectorAll(".slide")];
+  idx=Math.max(0,Math.min(i,els.length-1));
+  els.forEach((e,j)=>e.classList.toggle("on",j===idx));
+  [...$("#bars").children].forEach((b,j)=>{b.className=j<idx?"done":j===idx?"now":"";if(j===idx){b.innerHTML="<b></b>"}});
+  els[idx].querySelectorAll("[data-count]").forEach(el=>countUp(el,+el.dataset.count,+(el.dataset.dec||0)));
+  $("#prev").style.visibility=idx===0?"hidden":"visible";
+  $("#next").textContent=idx===els.length-1?"↺ Replay":"Next →";
+  clearTimeout(timer);
+  if(idx<els.length-1)timer=setTimeout(()=>show(idx+1),6000);
+}
+function openStory(w){
+  W=w;
+  const S=slides(w);
+  $("#slides").innerHTML=S.map(s=>`<section class="slide">${s}</section>`).join("");
+  $("#bars").innerHTML=S.map(()=>"<i><b></b></i>").join("");
+  $("#story").style.display="block";document.body.style.overflow="hidden";
+  const card=drawCard(w),url=card.toDataURL("image/png");
+  const prev=$("#cardPreview");if(prev)prev.src=url;
+  const text=`My poidh Wrapped 2026 🎁 I'm "${w.persona[0]}" — ${w.claims.length} claims, ${w.won.length} wins, ${fmtEth(w.earned)} ETH earned. Get yours:`;
+  const appUrl=location.origin+location.pathname+"?a="+w.addr;
+  $("#dl").onclick=()=>{const a=document.createElement("a");a.href=url;a.download="poidh-wrapped-2026.png";a.click()};
+  $("#shareX").onclick=()=>open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(appUrl)}`,"_blank");
+  $("#shareFc").onclick=()=>open(`https://warpcast.com/~/compose?text=${encodeURIComponent(text+" "+appUrl)}`,"_blank");
+  $("#again").onclick=closeStory;
+  show(0);
+}
+function closeStory(){$("#story").style.display="none";document.body.style.overflow="";clearTimeout(timer)}
+$("#closeX").onclick=closeStory;
+$("#next").onclick=()=>{const n=document.querySelectorAll(".slide").length;show(idx===n-1?0:idx+1)};
+$("#prev").onclick=()=>show(idx-1);
+document.addEventListener("keydown",e=>{if($("#story").style.display!=="block")return;
+  if(e.key==="ArrowRight")$("#next").click();if(e.key==="ArrowLeft")show(idx-1);if(e.key==="Escape")closeStory()});
+let tx=null;
+$("#story").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+$("#story").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>55){dx<0?$("#next").click():show(idx-1)}tx=null},{passive:true});
+async function run(input){
+  const err=$("#err"),go=$("#go");err.textContent="";go.disabled=true;go.textContent="Unwrapping…";
+  try{openStory(await load(input))}
+  catch(e){err.textContent=e.message||"Something went wrong. Try again."}
+  finally{go.disabled=false;go.textContent="Wrap it"}
+}
+$("#f").onsubmit=e=>{e.preventDefault();const v=$("#q").value.trim();if(v)run(v)};
+document.querySelectorAll(".examples button").forEach(b=>b.onclick=()=>{$("#q").value=b.dataset.a;run(b.dataset.a)});
+const pre=new URLSearchParams(location.search).get("a");
+if(pre){$("#q").value=pre;run(pre)}
+</script>
+</body>
+</html>
